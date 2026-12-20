@@ -709,88 +709,119 @@ a:focus-visible {
   position: relative;
   z-index: 3;
   width: 100%;
-  max-width: 520px;
-  padding: clamp(3.5rem, 8vw, 5.2rem) clamp(1.6rem, 6vw, 3.2rem) clamp(2.6rem, 6vw, 3.8rem);
+  max-width: 560px;
+  padding: clamp(2.4rem, 5.5vw, 3.6rem) clamp(1.1rem, 4vw, 2.4rem) clamp(2rem, 4.5vw, 2.9rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  gap: clamp(0.85rem, 2.2vw, 1.25rem);
+}
+
+.hero-outside-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .hero-bismillah {
-  font-size: clamp(1.65rem, 5.2vw, 2.35rem);
+  font-size: clamp(1.55rem, 4.8vw, 2.25rem);
   color: var(--cream);
-  margin-bottom: 0.55rem;
+  margin-bottom: 0;
   text-shadow: 0 2px 14px rgba(18, 2, 6, 0.55);
 }
 
 .hero-lead {
   font-family: var(--font-sans);
-  font-size: clamp(0.62rem, 1.4vw, 0.72rem);
+  font-size: clamp(0.6rem, 1.35vw, 0.7rem);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.28em;
   color: var(--parchment-light);
   opacity: 0.9;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0;
 }
 
-.hero-subtitle {
-  font-family: var(--font-serif);
-  font-size: clamp(1.08rem, 2.5vw, 1.38rem);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--gold-light);
-  letter-spacing: 0.08em;
-  margin-bottom: clamp(1.1rem, 3vw, 1.8rem);
+/* Tall portrait lace oval container (original 440:600 Reference 1 shape) holding ONLY the couple names */
+.hero-oval-wrap {
+  position: relative;
+  width: min(356px, 84vw);
+  aspect-ratio: 440 / 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.1rem auto;
+}
+
+.hero-oval-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0.95;
+  filter: drop-shadow(0 8px 24px rgba(12, 1, 5, 0.42));
 }
 
 .hero-names {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.1rem;
+  justify-content: center;
+  gap: 0.35rem;
   font-weight: 400;
+  padding: 0 1.25rem;
 }
 
 .hero-name {
-  font-family: var(--font-script);
+  font-family: var(--font-script-alt);
   font-weight: 400;
-  font-size: clamp(2.85rem, 8.8vw, 5.25rem);
-  line-height: 1.12;
+  font-size: clamp(2.85rem, 10.2vw, 4.75rem);
+  line-height: 1.04;
   color: var(--gold-light);
-  background: linear-gradient(180deg, #F7E9C8 0%, #E2C38B 54%, #C19448 100%);
+  background: linear-gradient(180deg, #F8EACA 0%, #E1C287 52%, #C09346 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  padding: 0.06em 0.6rem;
-  letter-spacing: 0.01em;
+  padding: 0.04em 0.5rem;
+  letter-spacing: 0.015em;
 }
 
 .hero-and {
   font-family: var(--font-engraved);
-  font-size: clamp(0.8rem, 1.9vw, 0.98rem);
+  font-size: clamp(0.84rem, 2vw, 1.04rem);
   font-weight: 500;
   letter-spacing: 0.36em;
   padding-left: 0.36em;
   color: var(--parchment-light);
-  margin: 0.15rem 0 0.08rem;
+  margin: 0.14rem 0 0.06rem;
+}
+
+.hero-outside-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
 .hero-divider-wrap {
   width: 100%;
-  margin: 0.45rem 0;
+  margin: 0 0 0.35rem;
 }
 
 .hero-copy {
   max-width: 390px;
   font-family: var(--font-serif);
-  font-size: clamp(1.06rem, 2.4vw, 1.24rem);
+  font-size: clamp(1.04rem, 2.3vw, 1.2rem);
   font-weight: 400;
   color: var(--parchment-light);
   opacity: 0.92;
-  line-height: 1.65;
-  margin: 0.2rem auto clamp(2rem, 5vw, 2.9rem);
+  line-height: 1.62;
+  margin: 0.1rem auto clamp(1.35rem, 3.6vw, 2rem);
 }
 
 /* Delicate vertical scroll-down indicator */
@@ -1056,40 +1087,11 @@ a:focus-visible {
 }
 
 /* ==========================================================================
-   PAGE 2 — Save the Date
+   PAGE 2 — Save the Date (January 2027 Heart Calendar Card)
    ========================================================================== */
 
 .couple-layout {
-  gap: 0.3rem;
-}
-
-.couple-eyebrow {
-  margin-bottom: clamp(0.65rem, 2vw, 1.05rem);
-}
-
-.couple-names {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.18rem;
-}
-
-.couple-display-name {
-  font-family: var(--font-serif);
-  font-size: clamp(1.95rem, 5.8vw, 3.35rem);
-  font-weight: 600;
-  color: var(--burgundy);
-  letter-spacing: clamp(0.04em, 0.16vw, 0.09em);
-  line-height: 1.15;
-  text-transform: none;
-}
-
-.couple-ampersand {
-  font-family: var(--font-script);
-  font-size: clamp(2.2rem, 4.8vw, 3rem);
-  color: var(--gold);
-  line-height: 0.92;
-  margin: 0.06rem 0;
+  gap: 0.25rem;
 }
 
 .save-date-block {
@@ -1099,117 +1101,139 @@ a:focus-visible {
   align-items: center;
 }
 
+.save-date-eyebrow {
+  color: var(--gold-dark);
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.26em;
+}
+
 .save-date-script {
   font-family: var(--font-script-alt);
-  font-size: clamp(2.25rem, 5.6vw, 3.15rem);
+  font-size: clamp(2.35rem, 6vw, 3.25rem);
   font-weight: 400;
-  color: var(--burgundy-mid);
+  color: var(--burgundy);
+  line-height: 1.12;
+  margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+/* Minimal cream calendar card matching uploaded reference */
+.calendar-card {
+  width: min(100%, 468px);
+  background: linear-gradient(180deg, #F3ECE0 0%, #ECE3D4 100%);
+  border: 1px solid rgba(194, 157, 89, 0.42);
+  border-radius: 12px;
+  padding: clamp(1.35rem, 3.6vw, 2.15rem) clamp(0.9rem, 3.4vw, 2rem) clamp(1.5rem, 3.8vw, 2.25rem);
+  box-shadow:
+    0 12px 28px rgba(78, 12, 28, 0.09),
+    inset 0 1px 0 rgba(255, 253, 249, 0.8);
+}
+
+.calendar-card__title {
+  font-family: var(--font-script-alt);
+  font-size: clamp(1.85rem, 4.6vw, 2.45rem);
+  font-weight: 400;
+  color: #5A1424;
   line-height: 1.15;
-  margin-bottom: clamp(0.75rem, 2vw, 1.15rem);
+  margin-bottom: clamp(0.85rem, 2.2vw, 1.25rem);
+  letter-spacing: 0.01em;
 }
 
-.date-editorial-frame {
-  width: min(100%, 400px);
-  padding: 6px;
-  border: 1px solid rgba(194, 157, 89, 0.58);
-  background: rgba(255, 253, 249, 0.72);
-}
-
-.date-editorial-inner {
-  border: 0.75px solid rgba(95, 20, 38, 0.26);
-  padding: clamp(1.25rem, 3vw, 1.8rem) clamp(1rem, 3vw, 1.85rem);
-  display: flex;
-  flex-direction: column;
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
   align-items: center;
+  padding: 0.55rem 0;
+  border-top: 1px solid rgba(122, 65, 65, 0.32);
+  border-bottom: 1.6px solid #4E0C1C;
+  margin-bottom: clamp(0.75rem, 2vw, 1.1rem);
 }
 
-.date-weekday-top {
-  font-family: var(--font-sans);
-  font-size: clamp(0.66rem, 1.5vw, 0.76rem);
+.calendar-weekday {
+  font-family: var(--font-serif);
+  font-size: clamp(0.82rem, 2vw, 1rem);
   font-weight: 500;
-  letter-spacing: 0.34em;
-  padding-left: 0.34em;
-  color: var(--gold-dark);
-  margin-bottom: 0.65rem;
+  color: #6B3C3E;
+  text-align: center;
+  letter-spacing: 0.02em;
 }
 
-.date-main-row {
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: clamp(0.55rem, 1.7vw, 0.9rem);
+  align-items: center;
+  justify-items: center;
+}
+
+.calendar-day {
+  width: 100%;
+  min-height: clamp(32px, 7.5vw, 42px);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.75rem, 2.5vw, 1.25rem);
+  font-family: var(--font-serif);
+  font-size: clamp(0.98rem, 2.4vw, 1.18rem);
+  font-weight: 500;
+  color: #521422;
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-.date-side-rule {
-  width: clamp(20px, 5vw, 38px);
-  height: 1px;
-  background: var(--gold);
-  opacity: 0.78;
+.calendar-day--empty {
+  pointer-events: none;
 }
 
-.date-day-num {
+.calendar-heart-badge {
+  position: relative;
+  width: clamp(34px, 8.2vw, 44px);
+  height: clamp(30px, 7.4vw, 39px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 6px rgba(48, 7, 16, 0.34));
+  animation: heartSoftPulse 2.8s ease-in-out infinite;
+}
+
+.calendar-heart-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.calendar-heart-num {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-serif);
-  font-size: clamp(3.35rem, 9vw, 4.75rem);
-  font-weight: 500;
-  color: var(--burgundy);
-  line-height: 0.92;
-  letter-spacing: -0.02em;
+  font-size: clamp(0.88rem, 2.2vw, 1.04rem);
+  font-weight: 700;
+  color: #FFFDF9;
+  line-height: 1;
+  transform: translateY(-1.5px);
 }
 
-.date-month-year {
+@keyframes heartSoftPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.save-date-hijri-wrap {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  border-left: 1px solid rgba(194, 157, 89, 0.72);
-  padding-left: clamp(0.65rem, 2vw, 0.95rem);
-  gap: 0.15rem;
-}
-
-.date-month {
-  font-family: var(--font-engraved);
-  font-size: clamp(1.06rem, 2.6vw, 1.38rem);
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  color: var(--burgundy);
-  line-height: 1.08;
-}
-
-.date-year {
-  font-family: var(--font-sans);
-  font-size: clamp(0.76rem, 1.8vw, 0.9rem);
-  font-weight: 400;
-  letter-spacing: 0.28em;
-  color: var(--ink-muted);
-}
-
-.date-hijri-rule {
-  width: 68%;
-  display: flex;
   align-items: center;
-  gap: 0.5rem;
-  margin: clamp(0.9rem, 2vw, 1.15rem) 0 clamp(0.65rem, 1.6vw, 0.85rem);
-}
-
-.date-hijri-rule span {
-  flex: 1;
-  height: 1px;
-  background: rgba(194, 157, 89, 0.58);
-}
-
-.date-hijri-rule i {
-  width: 5px;
-  height: 5px;
-  background: var(--burgundy);
-  transform: rotate(45deg);
-  display: block;
+  margin-top: clamp(0.55rem, 1.5vw, 0.85rem);
 }
 
 .date-hijri {
   font-family: var(--font-sans);
-  font-size: clamp(0.68rem, 1.6vw, 0.79rem);
+  font-size: clamp(0.7rem, 1.6vw, 0.82rem);
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   color: var(--burgundy-mid);
   font-variant-numeric: lining-nums;
 }
@@ -1221,7 +1245,7 @@ a:focus-visible {
   font-weight: 400;
   color: var(--ink-muted);
   letter-spacing: 0.03em;
-  margin-top: clamp(1.25rem, 3vw, 1.8rem);
+  margin-top: clamp(1rem, 2.4vw, 1.4rem);
 }
 
 /* ==========================================================================
@@ -1647,11 +1671,11 @@ a:focus-visible {
   }
 
   .stationery-content {
-    padding: 3.15rem 1.4rem 3rem;
+    padding: 3.15rem 1.25rem 3rem;
   }
 
-  .date-editorial-inner {
-    padding: 1.15rem 0.85rem;
+  .calendar-card {
+    padding: 1.2rem 0.65rem 1.35rem;
   }
 
   .countdown-cell {
@@ -1687,7 +1711,8 @@ a:focus-visible {
   .folio-section,
   .reveal,
   .scroll-cue__chevron,
-  .wax-seal__pulse {
+  .wax-seal__pulse,
+  .calendar-heart-badge {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;

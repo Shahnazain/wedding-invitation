@@ -67,7 +67,6 @@ export function EnvelopeIntro({ onOpened, isExiting = false }) {
             <div className="envelope-letter" aria-hidden="true">
               <div className="envelope-letter__inner">
                 <FourPointStar color="#C29D59" size={11} />
-                <span className="envelope-letter__label">Wedding Invitation</span>
                 <span className="envelope-letter__names">
                   {couple.groomShort}
                   <br />
