@@ -1,0 +1,108 @@
+import React from 'react';
+import { ExternalLink, MapPin, RotateCcw } from 'lucide-react';
+import { weddingConfig } from '../config/weddingConfig';
+import { useCountdown } from '../hooks/useCountdown';
+import { StationeryShell } from '../components/StationeryShell';
+import { FloralDivider, FloralSprig, StarDivider } from '../components/FloralOrnaments';
+
+function padTwo(value) {
+  return String(value).padStart(2, '0');
+}
+
+export function CountdownVenuePage({ onReplayEnvelope }) {
+  const { countdown, venue, closing } = weddingConfig;
+  const remaining = useCountdown(countdown.targetIso, countdown.timezone);
+
+  return (
+    <StationeryShell pageId="venue" innerClassName="venue-layout">
+      <div className="reveal reveal-1">
+        <FloralSprig />
+      </div>
+
+      <section className="countdown-section reveal reveal-2" aria-labelledby="countdown-heading">
+        <h2 id="countdown-heading" className="section-heading countdown-heading">
+          {countdown.heading}
+        </h2>
+
+        {remaining.isComplete ? (
+          <div className="countdown-complete" role="status" aria-live="polite">
+            <p className="countdown-complete__text">{countdown.completedMessage}</p>
+          </div>
+        ) : (
+          <div
+            className="countdown-grid"
+            role="timer"
+            aria-live="off"
+            aria-label={`${remaining.days} days, ${remaining.hours} hours, ${remaining.minutes} minutes, ${remaining.seconds} seconds remaining`}
+          >
+            {countdown.units.map((unit) => {
+              const rawValue = remaining[unit.key];
+              const displayValue =
+                unit.key === 'days' ? String(rawValue) : padTwo(rawValue);
+
+              return (
+                <div key={unit.key} className="countdown-cell">
+                  <span className="countdown-cell__value">{displayValue}</span>
+                  <span className="countdown-cell__label">{unit.label}</span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      <div className="reveal reveal-3">
+        <FloralDivider compact />
+      </div>
+
+      <section className="venue-section reveal reveal-3" aria-labelledby="venue-heading">
+        <h3 id="venue-heading" className="venue-heading">
+          {venue.heading}
+        </h3>
+
+        <div className="venue-pin-frame" aria-hidden="true">
+          <MapPin size={20} strokeWidth={1.35} className="venue-pin-icon" />
+        </div>
+
+        <p className="venue-name">{venue.name}</p>
+        <address className="venue-address">
+          {venue.addressLine1}
+          <br />
+          {venue.addressLine2}
+        </address>
+
+        <a
+          href={venue.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-burgundy btn-directions"
+          aria-label={`Get directions to ${venue.name} on Google Maps (opens in a new tab)`}
+        >
+          <span>{venue.buttonLabel}</span>
+          <ExternalLink size={14} strokeWidth={1.5} aria-hidden="true" />
+        </a>
+      </section>
+
+      <footer className="closing-block reveal reveal-4">
+        <StarDivider compact />
+        <p className="closing-message">
+          {closing.messageLine1}
+          <br />
+          {closing.messageLine2}
+        </p>
+        <p className="closing-signature">{closing.signature}</p>
+
+        {onReplayEnvelope && (
+          <button
+            type="button"
+            className="replay-envelope-link"
+            onClick={onReplayEnvelope}
+          >
+            <RotateCcw size={12} strokeWidth={1.5} aria-hidden="true" />
+            <span>Open Envelope Again</span>
+          </button>
+        )}
+      </footer>
+    </StationeryShell>
+  );
+}

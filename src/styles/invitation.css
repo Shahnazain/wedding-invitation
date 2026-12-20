@@ -1,0 +1,1703 @@
+/* ==========================================================================
+   Mohammed Afzal & Afeefa — Luxury Digital Muslim Wedding Invitation
+   Inspired by uploaded references:
+     - Deep oxblood-burgundy velvet + ornate lace oval + tulips (Ref 1)
+     - Airy calm minimal editorial spacing (Ref 2)
+     - Warm parchment-blush notched-arch gold frame + shaded peonies (Ref 3)
+   Zero raster images. Built for buttery 60fps mobile scrolling.
+   ========================================================================== */
+
+:root {
+  /* Oxblood / Deep Burgundy Palette */
+  --oxblood-void: #23040B;
+  --oxblood-deep: #300710;
+  --oxblood: #3D0A16;
+  --burgundy-deep: #4A0E1D;
+  --burgundy: #5F1426;
+  --burgundy-mid: #7C2237;
+  --burgundy-soft: #9E4357;
+
+  /* Warm Parchment-Blush Stationery Palette (Ref 3) */
+  --parchment-light: #FCF6F0;
+  --parchment: #F7ECE2;
+  --parchment-warm: #F1DFD2;
+  --cream: #FFFDF9;
+
+  /* Champagne Gold */
+  --gold: #C29D59;
+  --gold-light: #E2C690;
+  --gold-pale: #EFE0BE;
+  --gold-dark: #8F6D34;
+
+  /* Botanicals */
+  --blush: #E4C1C3;
+  --sage: #6F7F6A;
+
+  /* Ink */
+  --ink: #38141D;
+  --ink-muted: #6A444D;
+
+  /* Typography — Royal Editorial Wedding Stationery Pairing */
+  --font-arabic: 'Amiri', 'Cormorant Garamond', serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-engraved: 'Cinzel', 'Cormorant Garamond', serif;
+  --font-script: 'Pinyon Script', 'Alex Brush', cursive;
+  --font-script-alt: 'Alex Brush', 'Pinyon Script', cursive;
+  --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-flap: cubic-bezier(0.45, 0.02, 0.25, 1);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--oxblood-void);
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  font-family: var(--font-serif);
+  color: var(--ink);
+  background-color: var(--oxblood-void);
+  overflow-x: clip;
+  line-height: 1.5;
+}
+
+button,
+a {
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.date-gregorian-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Top Razor-Thin Champagne-Gold Scroll Progress Hairline (GPU-only)
+   ========================================================================== */
+
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 60;
+  background: rgba(226, 198, 144, 0.14);
+  pointer-events: none;
+}
+
+.scroll-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-pale) 65%, var(--gold-light) 100%);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Viewport Backdrop & Scroll Stage
+   ========================================================================== */
+
+.folio-viewport {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(0.9rem, 2.5vw, 2rem) clamp(0.65rem, 2.5vw, 2rem) calc(clamp(2rem, 5vw, 3.5rem) + env(safe-area-inset-bottom, 0px));
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 8%, rgba(112, 26, 46, 0.45) 0%, rgba(45, 7, 16, 0.94) 55%, var(--oxblood-void) 100%),
+    linear-gradient(180deg, #310711 0%, #24040C 50%, #2B050E 100%);
+  overflow-x: clip;
+}
+
+.folio-aura {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(226, 198, 144, 0.015) 0px,
+      rgba(226, 198, 144, 0.015) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  opacity: 0.7;
+}
+
+.folio-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 0.65s var(--ease-editorial);
+}
+
+.folio-stage.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  height: 0;
+  overflow: hidden;
+}
+
+.folio-stage.is-revealed {
+  opacity: 1;
+}
+
+.folio-section {
+  width: 100%;
+  scroll-margin-top: 1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--ease-editorial), transform 0.8s var(--ease-editorial);
+}
+
+.folio-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delicate connector between scrollable cards */
+.folio-section-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: clamp(2.6rem, 5.5vw, 4rem);
+  pointer-events: none;
+}
+
+.folio-section-connector__line {
+  width: 1px;
+  flex: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(226, 198, 144, 0.14) 0%,
+    rgba(226, 198, 144, 0.65) 50%,
+    rgba(226, 198, 144, 0.14) 100%
+  );
+}
+
+.folio-section-connector__diamond {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--gold-light);
+  transform: rotate(45deg);
+  background: var(--oxblood);
+}
+
+/* Staggered inner reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.folio-section.is-visible .reveal {
+  animation: softReveal 0.8s var(--ease-editorial) forwards;
+}
+
+.reveal-1 { animation-delay: 0.06s; }
+.reveal-2 { animation-delay: 0.16s; }
+.reveal-3 { animation-delay: 0.28s; }
+.reveal-4 { animation-delay: 0.4s; }
+.reveal-5 { animation-delay: 0.52s; }
+
+@keyframes softReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   INTERACTIVE 3D SEALED ENVELOPE GATEKEEPER
+   ========================================================================== */
+
+.envelope-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 45%, #4A0D1C 0%, #310610 58%, #21040A 100%);
+  overflow: hidden;
+  transition: opacity 0.55s var(--ease-editorial), transform 0.55s var(--ease-editorial);
+}
+
+.envelope-overlay.is-exiting {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.envelope-lace {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(560px, 118vw);
+  height: auto;
+  transform: translate(-50%, -50%);
+  opacity: 0.68;
+  pointer-events: none;
+}
+
+.envelope-tulip {
+  position: absolute;
+  width: clamp(120px, 28vw, 230px);
+  height: auto;
+  pointer-events: none;
+  opacity: 0.88;
+}
+
+.envelope-tulip--bl {
+  bottom: -14px;
+  left: -18px;
+}
+
+.envelope-tulip--tr {
+  top: -14px;
+  right: -18px;
+  transform: rotate(180deg);
+}
+
+.envelope-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.35rem, 3.8vh, 2.2rem);
+}
+
+.envelope-header {
+  text-align: center;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.envelope-overlay.is-opening .envelope-header {
+  opacity: 0.25;
+  transform: translateY(-6px);
+}
+
+.bismillah-text {
+  font-family: var(--font-arabic);
+  font-weight: 400;
+  color: var(--cream);
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.envelope-bismillah {
+  font-size: clamp(1.45rem, 4.8vw, 2rem);
+  color: var(--parchment-light);
+  text-shadow: 0 2px 12px rgba(20, 2, 7, 0.5);
+  margin-bottom: 0.25rem;
+}
+
+.envelope-lead {
+  color: var(--gold-light);
+  font-size: clamp(0.6rem, 1.4vw, 0.69rem);
+  letter-spacing: 0.26em;
+  opacity: 0.92;
+}
+
+/* Interactive envelope container */
+.envelope-button {
+  position: relative;
+  width: min(340px, 86vw);
+  aspect-ratio: 340 / 220;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  perspective: 1100px;
+  transition: transform 0.4s var(--ease-editorial);
+}
+
+.envelope-button:hover:not(:disabled) {
+  transform: translateY(-4px);
+}
+
+.envelope-shadow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -16px;
+  height: 26px;
+  background: radial-gradient(ellipse at center, rgba(12, 1, 5, 0.72) 0%, rgba(12, 1, 5, 0) 72%);
+  pointer-events: none;
+}
+
+.envelope-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Back wall & subtle gold foil liner */
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #3A0814 0%, #2D050E 100%);
+  border: 1px solid rgba(226, 198, 144, 0.28);
+  border-radius: 3px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.envelope-liner {
+  position: absolute;
+  inset: 6px;
+  border: 0.75px solid rgba(226, 198, 144, 0.22);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(194, 157, 89, 0.22) 0%, transparent 65%);
+}
+
+/* Cream wedding card tucked inside envelope */
+.envelope-letter {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 8%;
+  bottom: 8%;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at 50% 35%, var(--cream) 0%, var(--parchment) 75%, var(--parchment-warm) 100%);
+  border: 1px solid rgba(194, 157, 89, 0.65);
+  border-radius: 2px;
+  padding: 6px;
+  box-shadow: 0 6px 18px rgba(18, 2, 7, 0.28);
+  transform: translateY(0);
+  transition: transform 0.85s var(--ease-editorial) 0.56s;
+  will-change: transform;
+}
+
+.envelope-overlay.is-opening .envelope-letter {
+  transform: translateY(-64%) scale(1.03);
+}
+
+.envelope-letter__inner {
+  width: 100%;
+  height: 100%;
+  border: 0.75px solid rgba(194, 157, 89, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.envelope-letter__label {
+  font-family: var(--font-sans);
+  font-size: 0.52rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--gold-dark);
+}
+
+.envelope-letter__names {
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 5.2vw, 1.9rem);
+  color: var(--burgundy);
+  line-height: 0.94;
+  margin: 0.1rem 0;
+}
+
+.envelope-letter__names small {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--gold);
+}
+
+.envelope-letter__date {
+  font-family: var(--font-sans);
+  font-size: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
+}
+
+/* Front angled pocket flaps creating authentic folded-paper geometry */
+.envelope-flap-left {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+  background: linear-gradient(115deg, #541021 0%, #3E0916 100%);
+  border-radius: 3px;
+}
+
+.envelope-flap-right {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+  background: linear-gradient(245deg, #591224 0%, #410A17 100%);
+  border-radius: 3px;
+}
+
+.envelope-flap-bottom {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+  background: linear-gradient(0deg, #470C1B 0%, #5C1325 78%, #66172B 100%);
+  border-radius: 3px;
+}
+
+.envelope-pocket-trim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* 3D unfolding top triangular flap */
+.envelope-flap-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  z-index: 6;
+  transform-origin: 50% 0%;
+  transform: rotateX(0deg);
+  transition: transform 0.68s var(--ease-flap) 0.16s, z-index 0s linear 0.45s;
+  backface-visibility: visible;
+  will-change: transform;
+}
+
+.envelope-flap-top__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 6px 8px rgba(15, 1, 5, 0.45));
+}
+
+.envelope-overlay.is-opening .envelope-flap-top {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* Antique embossed champagne-gold wax seal */
+.wax-seal {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  width: clamp(60px, 16vw, 72px);
+  height: clamp(60px, 16vw, 72px);
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, #F2DFB4 0%, #D4AF6A 38%, #A8803B 78%, #805C25 100%);
+  box-shadow:
+    0 6px 18px rgba(18, 2, 7, 0.62),
+    inset 0 2px 4px rgba(255, 248, 224, 0.55),
+    inset 0 -3px 6px rgba(82, 54, 15, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease, transform 0.38s var(--ease-editorial);
+}
+
+.wax-seal__ring {
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  border: 1.25px solid rgba(94, 62, 18, 0.52);
+  box-shadow: inset 0 1px 3px rgba(255, 248, 224, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wax-seal__monogram {
+  font-family: var(--font-serif);
+  font-size: clamp(0.82rem, 2.5vw, 0.96rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #4B2B0B;
+  text-shadow: 0 1px 0 rgba(255, 244, 214, 0.55);
+}
+
+.wax-seal__pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 198, 144, 0.55);
+  animation: sealPulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sealPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+.envelope-overlay.is-opening .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.7);
+}
+
+.envelope-footer {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  transition: opacity 0.35s ease;
+}
+
+.envelope-overlay.is-opening .envelope-footer {
+  opacity: 0.25;
+}
+
+.envelope-couple-hint {
+  font-family: var(--font-script);
+  font-size: clamp(2.25rem, 6.8vw, 2.95rem);
+  color: var(--gold-light);
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  line-height: 1.05;
+}
+
+.envelope-couple-hint__amp {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.65em;
+  color: var(--parchment-light);
+  opacity: 0.85;
+}
+
+.envelope-tap-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--gold-pale);
+  opacity: 0.88;
+}
+
+/* ==========================================================================
+   PAGE 1 — Deep Oxblood-Burgundy Lace Oval Hero (Reference 1)
+   ========================================================================== */
+
+.hero-oxblood-card {
+  position: relative;
+  width: 100%;
+  min-height: clamp(580px, 88svh, 760px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 3px;
+  contain: layout style;
+  background:
+    radial-gradient(ellipse 72% 62% at 50% 46%, #4B0F1E 0%, #340712 58%, #26040C 100%);
+  border: 1px solid rgba(226, 198, 144, 0.34);
+  box-shadow:
+    0 28px 64px rgba(10, 1, 4, 0.6),
+    inset 0 0 0 6px rgba(38, 4, 12, 0.55),
+    inset 0 0 0 7px rgba(226, 198, 144, 0.16);
+}
+
+.hero-oxblood-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, rgba(226, 198, 144, 0.08) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.hero-lace-oval {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(500px, 92%);
+  height: 92%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.hero-tulip {
+  position: absolute;
+  width: clamp(132px, 26vw, 224px);
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-tulip--tr {
+  top: -12px;
+  right: -18px;
+  transform: rotate(180deg);
+}
+
+.hero-tulip--bl {
+  bottom: -12px;
+  left: -18px;
+}
+
+.hero-oxblood-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 520px;
+  padding: clamp(3.5rem, 8vw, 5.2rem) clamp(1.6rem, 6vw, 3.2rem) clamp(2.6rem, 6vw, 3.8rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-bismillah {
+  font-size: clamp(1.65rem, 5.2vw, 2.35rem);
+  color: var(--cream);
+  margin-bottom: 0.55rem;
+  text-shadow: 0 2px 14px rgba(18, 2, 6, 0.55);
+}
+
+.hero-lead {
+  font-family: var(--font-sans);
+  font-size: clamp(0.62rem, 1.4vw, 0.72rem);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--parchment-light);
+  opacity: 0.9;
+  margin-bottom: 0.35rem;
+}
+
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 2.5vw, 1.38rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold-light);
+  letter-spacing: 0.08em;
+  margin-bottom: clamp(1.1rem, 3vw, 1.8rem);
+}
+
+.hero-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  font-weight: 400;
+}
+
+.hero-name {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.85rem, 8.8vw, 5.25rem);
+  line-height: 1.12;
+  color: var(--gold-light);
+  background: linear-gradient(180deg, #F7E9C8 0%, #E2C38B 54%, #C19448 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0.06em 0.6rem;
+  letter-spacing: 0.01em;
+}
+
+.hero-and {
+  font-family: var(--font-engraved);
+  font-size: clamp(0.8rem, 1.9vw, 0.98rem);
+  font-weight: 500;
+  letter-spacing: 0.36em;
+  padding-left: 0.36em;
+  color: var(--parchment-light);
+  margin: 0.15rem 0 0.08rem;
+}
+
+.hero-divider-wrap {
+  width: 100%;
+  margin: 0.45rem 0;
+}
+
+.hero-copy {
+  max-width: 390px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 2.4vw, 1.24rem);
+  font-weight: 400;
+  color: var(--parchment-light);
+  opacity: 0.92;
+  line-height: 1.65;
+  margin: 0.2rem auto clamp(2rem, 5vw, 2.9rem);
+}
+
+/* Delicate vertical scroll-down indicator */
+.scroll-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  border: none;
+  color: var(--gold-light);
+  cursor: pointer;
+  padding: 0.25rem 0.75rem;
+  transition: color 0.3s ease;
+}
+
+.scroll-cue:hover {
+  color: var(--cream);
+}
+
+.scroll-cue__label {
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  opacity: 0.85;
+}
+
+.scroll-cue__line {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(180deg, rgba(226, 198, 144, 0.25) 0%, var(--gold-light) 100%);
+}
+
+.scroll-cue__chevron {
+  animation: gentleBob 2.2s ease-in-out infinite;
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Parchment-Blush Notched-Arch Stationery Cards (Pages 2, 3, 4 — Ref 3)
+   ========================================================================== */
+
+.stationery-card {
+  position: relative;
+  width: 100%;
+  min-height: clamp(540px, 76svh, 700px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  overflow: hidden;
+  contain: layout style;
+  background:
+    radial-gradient(ellipse 88% 72% at 50% 42%, var(--cream) 0%, var(--parchment-light) 55%, var(--parchment) 100%);
+  box-shadow:
+    0 28px 60px rgba(14, 1, 5, 0.52),
+    0 8px 20px rgba(14, 1, 5, 0.34),
+    inset 0 0 70px rgba(194, 157, 89, 0.08);
+}
+
+/* Pure CSS warm watercolor blush/parchment wash */
+.paper-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(228, 193, 195, 0.28) 0%, transparent 40%),
+    radial-gradient(circle at 88% 90%, rgba(228, 193, 195, 0.26) 0%, transparent 42%),
+    radial-gradient(circle at 82% 16%, rgba(235, 214, 194, 0.22) 0%, transparent 36%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(95, 20, 38, 0.01) 0px,
+      rgba(95, 20, 38, 0.01) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+.notched-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.frame-sparkle {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.frame-sparkle--left {
+  left: 3.1%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+}
+
+.frame-sparkle--right {
+  right: 3.1%;
+  top: 48%;
+  transform: translate(50%, -50%);
+}
+
+/* Richly shaded burgundy peony branches (Reference 3) */
+.peony-corner {
+  position: absolute;
+  width: clamp(134px, 26vw, 232px);
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+  user-select: none;
+}
+
+.peony-corner--tl {
+  top: -8px;
+  left: -10px;
+}
+
+.peony-corner--br {
+  bottom: -8px;
+  right: -10px;
+  transform: rotate(180deg);
+}
+
+.stationery-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: clamp(3.4rem, 7.5vw, 5.2rem) clamp(1.75rem, 6.5vw, 4.8rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Shared Editorial Typography */
+.label-upper {
+  font-family: var(--font-sans);
+  font-size: clamp(0.62rem, 1.4vw, 0.72rem);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--gold-dark);
+  line-height: 1.5;
+}
+
+.script-name {
+  font-family: var(--font-script);
+  font-weight: 400;
+  color: var(--burgundy);
+  line-height: 1.08;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.72rem, 4.2vw, 2.45rem);
+  font-weight: 500;
+  color: var(--burgundy);
+  letter-spacing: 0.03em;
+  line-height: 1.22;
+}
+
+.floral-sprig {
+  width: clamp(82px, 16vw, 108px);
+  height: auto;
+  display: block;
+  margin: 0 auto 0.6rem;
+}
+
+.star-divider {
+  width: min(260px, 76%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: clamp(0.9rem, 2.2vw, 1.4rem) auto;
+}
+
+.star-divider--compact {
+  width: min(190px, 64%);
+  margin: clamp(0.6rem, 1.6vw, 0.95rem) auto;
+}
+
+.star-divider__line {
+  flex: 1;
+  height: 1px;
+  opacity: 0.58;
+}
+
+.floral-divider {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: clamp(0.85rem, 2vw, 1.25rem) 0;
+}
+
+.floral-divider--compact {
+  margin: clamp(0.6rem, 1.6vw, 0.95rem) 0;
+}
+
+.floral-divider__svg {
+  width: min(250px, 74%);
+  height: auto;
+  display: block;
+}
+
+/* Primary luxury burgundy button */
+.btn-burgundy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 46px;
+  padding: 0.85rem 2.05rem;
+  background: linear-gradient(180deg, #6E182D 0%, var(--burgundy) 52%, var(--oxblood) 100%);
+  color: var(--cream);
+  border: 1px solid var(--gold);
+  border-radius: 1px;
+  box-shadow:
+    inset 0 0 0 2px rgba(48, 7, 16, 0.55),
+    inset 0 0 0 3px rgba(226, 198, 144, 0.25),
+    0 10px 26px rgba(48, 7, 16, 0.26);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-editorial), box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.btn-burgundy:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #7D2137 0%, #651529 52%, #440B18 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(48, 7, 16, 0.45),
+    inset 0 0 0 3px rgba(226, 198, 144, 0.45),
+    0 14px 30px rgba(48, 7, 16, 0.32);
+}
+
+.btn-burgundy:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   PAGE 2 — Save the Date
+   ========================================================================== */
+
+.couple-layout {
+  gap: 0.3rem;
+}
+
+.couple-eyebrow {
+  margin-bottom: clamp(0.65rem, 2vw, 1.05rem);
+}
+
+.couple-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18rem;
+}
+
+.couple-display-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.95rem, 5.8vw, 3.35rem);
+  font-weight: 600;
+  color: var(--burgundy);
+  letter-spacing: clamp(0.04em, 0.16vw, 0.09em);
+  line-height: 1.15;
+  text-transform: none;
+}
+
+.couple-ampersand {
+  font-family: var(--font-script);
+  font-size: clamp(2.2rem, 4.8vw, 3rem);
+  color: var(--gold);
+  line-height: 0.92;
+  margin: 0.06rem 0;
+}
+
+.save-date-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.save-date-script {
+  font-family: var(--font-script-alt);
+  font-size: clamp(2.25rem, 5.6vw, 3.15rem);
+  font-weight: 400;
+  color: var(--burgundy-mid);
+  line-height: 1.15;
+  margin-bottom: clamp(0.75rem, 2vw, 1.15rem);
+}
+
+.date-editorial-frame {
+  width: min(100%, 400px);
+  padding: 6px;
+  border: 1px solid rgba(194, 157, 89, 0.58);
+  background: rgba(255, 253, 249, 0.72);
+}
+
+.date-editorial-inner {
+  border: 0.75px solid rgba(95, 20, 38, 0.26);
+  padding: clamp(1.25rem, 3vw, 1.8rem) clamp(1rem, 3vw, 1.85rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.date-weekday-top {
+  font-family: var(--font-sans);
+  font-size: clamp(0.66rem, 1.5vw, 0.76rem);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  padding-left: 0.34em;
+  color: var(--gold-dark);
+  margin-bottom: 0.65rem;
+}
+
+.date-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.5vw, 1.25rem);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.date-side-rule {
+  width: clamp(20px, 5vw, 38px);
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.78;
+}
+
+.date-day-num {
+  font-family: var(--font-serif);
+  font-size: clamp(3.35rem, 9vw, 4.75rem);
+  font-weight: 500;
+  color: var(--burgundy);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.date-month-year {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-left: 1px solid rgba(194, 157, 89, 0.72);
+  padding-left: clamp(0.65rem, 2vw, 0.95rem);
+  gap: 0.15rem;
+}
+
+.date-month {
+  font-family: var(--font-engraved);
+  font-size: clamp(1.06rem, 2.6vw, 1.38rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--burgundy);
+  line-height: 1.08;
+}
+
+.date-year {
+  font-family: var(--font-sans);
+  font-size: clamp(0.76rem, 1.8vw, 0.9rem);
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  color: var(--ink-muted);
+}
+
+.date-hijri-rule {
+  width: 68%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: clamp(0.9rem, 2vw, 1.15rem) 0 clamp(0.65rem, 1.6vw, 0.85rem);
+}
+
+.date-hijri-rule span {
+  flex: 1;
+  height: 1px;
+  background: rgba(194, 157, 89, 0.58);
+}
+
+.date-hijri-rule i {
+  width: 5px;
+  height: 5px;
+  background: var(--burgundy);
+  transform: rotate(45deg);
+  display: block;
+}
+
+.date-hijri {
+  font-family: var(--font-sans);
+  font-size: clamp(0.68rem, 1.6vw, 0.79rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--burgundy-mid);
+  font-variant-numeric: lining-nums;
+}
+
+.romantic-line {
+  font-family: var(--font-serif);
+  font-size: clamp(1.14rem, 2.5vw, 1.34rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-muted);
+  letter-spacing: 0.03em;
+  margin-top: clamp(1.25rem, 3vw, 1.8rem);
+}
+
+/* ==========================================================================
+   PAGE 3 — The Families & Ceremony
+   ========================================================================== */
+
+.families-layout {
+  gap: 0.3rem;
+  padding-left: clamp(1.2rem, 4vw, 2.8rem);
+  padding-right: clamp(1.2rem, 4vw, 2.8rem);
+}
+
+.families-header {
+  max-width: 500px;
+}
+
+.families-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.65rem, 2vw, 1.5rem);
+  margin: clamp(0.5rem, 1.8vw, 1rem) 0 clamp(1.4rem, 3vw, 2.1rem);
+}
+
+.families-sep-desktop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vertical-floral-sep svg {
+  height: 196px;
+  width: 24px;
+  display: block;
+}
+
+.families-sep-mobile {
+  display: none;
+}
+
+.family-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.35rem 0.25rem;
+}
+
+.family-col__label {
+  font-size: clamp(0.58rem, 1.25vw, 0.7rem);
+  letter-spacing: clamp(0.14em, 0.24vw, 0.2em);
+  white-space: nowrap;
+  margin-bottom: 0.42rem;
+}
+
+.family-col__rule {
+  width: 34px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.78;
+  margin-bottom: 0.85rem;
+}
+
+.family-col__name {
+  font-family: var(--font-script-alt);
+  font-size: clamp(1.95rem, 5.2vw, 2.85rem);
+  color: var(--burgundy);
+  margin-bottom: 0.38rem;
+  white-space: nowrap;
+}
+
+.family-col__relation {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
+  font-style: italic;
+  color: var(--ink-muted);
+  margin-bottom: 0.14rem;
+}
+
+.family-col__parents {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.4vw, 1.4rem);
+  font-weight: 600;
+  color: var(--oxblood);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.52rem;
+}
+
+.family-col__address {
+  font-style: normal;
+  font-family: var(--font-serif);
+  font-size: clamp(0.98rem, 2vw, 1.08rem);
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+/* Deep Oxblood-Burgundy Ceremony Medallion */
+.ceremony-panel {
+  position: relative;
+  width: min(100%, 490px);
+  padding: clamp(1.4rem, 3vw, 1.95rem) clamp(1.25rem, 3.5vw, 2.25rem);
+  background:
+    radial-gradient(ellipse at 50% 0%, #7C2237 0%, var(--burgundy) 52%, var(--oxblood) 100%);
+  color: var(--cream);
+  border: 1px solid var(--gold);
+  box-shadow: 0 14px 32px rgba(48, 7, 16, 0.24);
+}
+
+.ceremony-panel__border {
+  position: absolute;
+  inset: 6px;
+  border: 0.75px solid rgba(226, 198, 144, 0.44);
+  pointer-events: none;
+}
+
+.ceremony-panel__label {
+  color: var(--gold-light);
+  letter-spacing: 0.3em;
+  margin-bottom: 0.55rem;
+}
+
+.ceremony-panel__date {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 3.1vw, 1.7rem);
+  font-weight: 500;
+  color: var(--cream);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  font-variant-numeric: lining-nums;
+}
+
+.ceremony-panel__hijri {
+  font-family: var(--font-sans);
+  font-size: clamp(0.68rem, 1.5vw, 0.78rem);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--gold-pale);
+  margin-top: 0.35rem;
+  font-variant-numeric: lining-nums;
+}
+
+.ceremony-panel__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 52%;
+  margin: 0.75rem auto 0.65rem;
+}
+
+.ceremony-panel__divider span {
+  flex: 1;
+  height: 1px;
+  background: rgba(226, 198, 144, 0.45);
+}
+
+.ceremony-panel__divider i {
+  width: 4.5px;
+  height: 4.5px;
+  background: var(--gold-light);
+  transform: rotate(45deg);
+  display: block;
+}
+
+.ceremony-panel__time {
+  font-family: var(--font-sans);
+  font-size: clamp(0.84rem, 1.9vw, 0.96rem);
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: var(--cream);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ==========================================================================
+   PAGE 4 — Countdown, Venue & Closing
+   ========================================================================== */
+
+.venue-layout {
+  gap: 0.2rem;
+}
+
+.countdown-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.countdown-heading {
+  margin-bottom: clamp(1rem, 2.5vw, 1.4rem);
+}
+
+.countdown-grid {
+  width: min(100%, 496px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid rgba(194, 157, 89, 0.65);
+  background: rgba(255, 253, 249, 0.8);
+  box-shadow: inset 0 0 0 4px var(--parchment-light), inset 0 0 0 5px rgba(194, 157, 89, 0.28);
+}
+
+.countdown-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.95rem, 2.5vw, 1.35rem) 0.4rem;
+}
+
+.countdown-cell:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 20%;
+  right: 0;
+  bottom: 20%;
+  width: 1px;
+  background: rgba(194, 157, 89, 0.45);
+}
+
+.countdown-cell__value {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  font-weight: 500;
+  color: var(--burgundy);
+  line-height: 1.05;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.countdown-cell__label {
+  font-family: var(--font-sans);
+  font-size: clamp(0.56rem, 1.25vw, 0.66rem);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--gold-dark);
+  margin-top: 0.4rem;
+}
+
+.countdown-complete {
+  padding: 1.4rem 1.8rem;
+  border-top: 1px solid rgba(194, 157, 89, 0.65);
+  border-bottom: 1px solid rgba(194, 157, 89, 0.65);
+  max-width: 440px;
+}
+
+.countdown-complete__text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3.4vw, 1.85rem);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--burgundy);
+  line-height: 1.35;
+}
+
+.venue-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.venue-heading {
+  font-family: var(--font-script-alt);
+  font-size: clamp(2.2rem, 5vw, 2.95rem);
+  font-weight: 400;
+  color: var(--burgundy-mid);
+  line-height: 1.15;
+  margin-bottom: 0.65rem;
+}
+
+.venue-pin-frame {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 0.85rem;
+}
+
+.venue-pin-frame::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+  background: rgba(255, 253, 249, 0.85);
+}
+
+.venue-pin-icon {
+  position: relative;
+  z-index: 1;
+  color: var(--burgundy);
+}
+
+.venue-name {
+  font-family: var(--font-engraved);
+  font-size: clamp(1.02rem, 2.5vw, 1.42rem);
+  font-weight: 500;
+  color: var(--burgundy);
+  letter-spacing: clamp(0.08em, 0.22vw, 0.14em);
+  padding-left: clamp(0.08em, 0.22vw, 0.14em);
+  line-height: 1.38;
+  margin-bottom: 0.45rem;
+}
+
+.venue-address {
+  font-style: normal;
+  font-family: var(--font-serif);
+  font-size: clamp(1.02rem, 2.2vw, 1.18rem);
+  color: var(--ink-muted);
+  line-height: 1.6;
+  margin-bottom: clamp(1.15rem, 2.5vw, 1.5rem);
+}
+
+.closing-block {
+  width: 100%;
+  max-width: 440px;
+  margin-top: clamp(0.9rem, 2.4vw, 1.4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.closing-message {
+  font-family: var(--font-serif);
+  font-size: clamp(1.04rem, 2.2vw, 1.18rem);
+  font-style: italic;
+  color: var(--ink-muted);
+  line-height: 1.62;
+  margin-bottom: 0.55rem;
+}
+
+.closing-signature {
+  font-family: var(--font-script-alt);
+  font-size: clamp(1.85rem, 4.2vw, 2.35rem);
+  color: var(--burgundy);
+  line-height: 1.2;
+}
+
+.replay-envelope-link {
+  margin-top: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(194, 157, 89, 0.45);
+  color: var(--gold-dark);
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  padding: 0.25rem 0.1rem;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.replay-envelope-link:hover {
+  color: var(--burgundy);
+  border-bottom-color: var(--burgundy);
+}
+
+/* ==========================================================================
+   Responsive Design (Mobile-First Luxury Polish)
+   ========================================================================== */
+
+@media (max-width: 720px) {
+  .families-grid {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    margin: 0.35rem 0 1.4rem;
+  }
+
+  .families-sep-desktop {
+    display: none;
+  }
+
+  .families-sep-mobile {
+    display: flex;
+    justify-content: center;
+    margin: 0.15rem 0;
+  }
+
+  .family-col {
+    padding: 0.25rem;
+  }
+
+  .family-col__rule {
+    margin-bottom: 0.6rem;
+  }
+
+  .family-col__parents {
+    margin-bottom: 0.35rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .folio-viewport {
+    padding: 0.55rem 0.48rem calc(1.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero-oxblood-card {
+    min-height: clamp(540px, 90svh, 700px);
+  }
+
+  .hero-tulip {
+    width: 128px;
+  }
+
+  .stationery-card {
+    min-height: clamp(500px, 72svh, 660px);
+  }
+
+  .peony-corner {
+    width: 128px;
+  }
+
+  .frame-sparkle {
+    display: none;
+  }
+
+  .stationery-content {
+    padding: 3.15rem 1.4rem 3rem;
+  }
+
+  .date-editorial-inner {
+    padding: 1.15rem 0.85rem;
+  }
+
+  .countdown-cell {
+    padding: 0.85rem 0.25rem;
+  }
+
+  .countdown-cell__label {
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (max-width: 360px) {
+  .countdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .countdown-cell:nth-child(2)::after {
+    display: none;
+  }
+
+  .countdown-cell:nth-child(1),
+  .countdown-cell:nth-child(2) {
+    border-bottom: 1px solid rgba(194, 157, 89, 0.45);
+  }
+}
+
+/* Honor reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .folio-section,
+  .reveal,
+  .scroll-cue__chevron,
+  .wax-seal__pulse {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .envelope-flap-top,
+  .envelope-letter,
+  .wax-seal {
+    transition-duration: 0.05s !important;
+    transition-delay: 0s !important;
+  }
+}
