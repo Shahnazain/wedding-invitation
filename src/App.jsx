@@ -194,9 +194,19 @@ export default function App() {
             <CoupleDatePage />
           </section>
 
-          <div className="flow-interlude" aria-hidden="true">
-            <FloralDivider />
-          </div>
+          {/* Serene full-bleed oxblood-burgundy Quranic verse interlude */}
+          <aside className="verse-interlude" aria-label="Quranic verse from Surah Ar-Rum 30:21">
+            <div className="verse-interlude__inner">
+              <p className="verse-interlude__arabic" lang="ar" dir="rtl">
+                {weddingConfig.verse.arabic}
+              </p>
+              <StarDivider tone="dark" compact />
+              <p className="verse-interlude__translation">
+                &ldquo;{weddingConfig.verse.translation}&rdquo;
+              </p>
+              <p className="verse-interlude__ref">{weddingConfig.verse.reference}</p>
+            </div>
+          </aside>
 
           <section
             id="families"

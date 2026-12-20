@@ -31,6 +31,13 @@ export const weddingConfig = {
     romanticLine: 'Two hearts, one beautiful beginning.',
   },
 
+  verse: {
+    arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
+    translation:
+      'And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquility with them, and He has put love and mercy between your hearts.',
+    reference: 'SURAH AR-RUM · 30:21',
+  },
+
   families: {
     heading: 'With the Blessings of Our Families',
     groom: {
