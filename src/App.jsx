@@ -1,10 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { RotateCcw } from 'lucide-react';
 import { weddingConfig } from './config/weddingConfig';
 import { EnvelopeIntro } from './components/EnvelopeIntro';
 import { CoverPage } from './pages/CoverPage';
 import { CoupleDatePage } from './pages/CoupleDatePage';
 import { FamiliesPage } from './pages/FamiliesPage';
 import { CountdownVenuePage } from './pages/CountdownVenuePage';
+import { FloralDivider, StarDivider, TulipCornerSpray } from './components/FloralOrnaments';
 
 function getPageIndexFromPath(pathname) {
   const normalized = pathname.replace(/\/+$/, '') || '/';
@@ -15,14 +17,12 @@ function getPageIndexFromPath(pathname) {
 export default function App() {
   const initialIndex = getPageIndexFromPath(window.location.pathname);
 
-  // Show the sealed envelope first on '/'; direct deep-links skip straight to the content
   const [envelopeOpen, setEnvelopeOpen] = useState(() => initialIndex > 0);
   const [envelopeExiting, setEnvelopeExiting] = useState(false);
   const [visibleSections, setVisibleSections] = useState(() => new Set([0, initialIndex]));
   const sectionRefs = useRef([]);
   const progressBarRef = useRef(null);
 
-  // Lock body scroll while the sealed envelope covers the viewport
   useEffect(() => {
     if (!envelopeOpen) {
       const prevOverflow = document.body.style.overflow;
@@ -66,7 +66,6 @@ export default function App() {
     el.scrollIntoView({ behavior, block: 'start' });
   }, []);
 
-  // Scroll to deep-linked section on initial load if applicable
   useEffect(() => {
     if (envelopeOpen && initialIndex > 0) {
       window.requestAnimationFrame(() => {
@@ -108,7 +107,7 @@ export default function App() {
     };
   }, [envelopeOpen]);
 
-  // IntersectionObserver for smooth scroll-reveal animations (low threshold for short mobile screens)
+  // Smooth scroll-reveal observer across all flowing sections
   useEffect(() => {
     if (!envelopeOpen) return undefined;
 
@@ -136,38 +135,16 @@ export default function App() {
     return () => observer.disconnect();
   }, [envelopeOpen]);
 
-  const sections = [
-    {
-      id: weddingConfig.pages[0].id,
-      node: <CoverPage onScrollNext={() => scrollToSection(1)} />,
-    },
-    {
-      id: weddingConfig.pages[1].id,
-      node: <CoupleDatePage />,
-    },
-    {
-      id: weddingConfig.pages[2].id,
-      node: <FamiliesPage />,
-    },
-    {
-      id: weddingConfig.pages[3].id,
-      node: <CountdownVenuePage onReplayEnvelope={handleReplayEnvelope} />,
-    },
-  ];
+  const { closing } = weddingConfig;
 
   return (
-    <div className="folio-viewport">
-      {/* Razor-thin champagne-gold scroll progress indicator */}
+    <div className="folio-viewport folio-viewport--seamless">
       {envelopeOpen && (
         <div className="scroll-progress-track" aria-hidden="true">
           <div ref={progressBarRef} className="scroll-progress-fill" />
         </div>
       )}
 
-      {/* Subtle architectural burgundy backdrop weave */}
-      <div className="folio-aura" aria-hidden="true" />
-
-      {/* Interactive sealed 3D envelope gatekeeper */}
       {!envelopeOpen && (
         <EnvelopeIntro
           onOpened={handleEnvelopeOpened}
@@ -175,39 +152,113 @@ export default function App() {
         />
       )}
 
-      {/* Complete scrollable wedding invitation suite (revealed after opening envelope) */}
       <main
-        className={`folio-stage folio-stage--scroll ${envelopeOpen ? 'is-revealed' : 'is-hidden'}`}
+        className={`seamless-flow ${envelopeOpen ? 'is-revealed' : 'is-hidden'}`}
         aria-hidden={!envelopeOpen}
       >
-        {sections.map((section, idx) => {
-          const isVisible = envelopeOpen && visibleSections.has(idx);
-          const isLast = idx === sections.length - 1;
+        {/* Full-bleed oxblood-burgundy hero */}
+        <section
+          id="cover"
+          ref={(el) => {
+            sectionRefs.current[0] = el;
+          }}
+          data-section-index={0}
+          aria-label={weddingConfig.pages[0].ariaLabel}
+          className={`folio-section folio-section--hero ${envelopeOpen && visibleSections.has(0) ? 'is-visible' : ''}`}
+        >
+          <CoverPage onScrollNext={() => scrollToSection(1)} />
+        </section>
 
-          return (
-            <React.Fragment key={section.id}>
-              <section
-                id={section.id}
-                ref={(el) => {
-                  sectionRefs.current[idx] = el;
-                }}
-                data-section-index={idx}
-                aria-label={weddingConfig.pages[idx].ariaLabel}
-                className={`folio-section ${isVisible ? 'is-visible' : ''} ${idx === 0 ? 'folio-section--hero' : ''}`}
-              >
-                {section.node}
-              </section>
+        {/* Graceful organic arch curve blending oxblood hero into continuous parchment scroll */}
+        <div className="section-wave section-wave--to-parchment" aria-hidden="true">
+          <svg viewBox="0 0 1440 86" preserveAspectRatio="none">
+            <path d="M0,0 C360,82 1080,82 1440,0 L1440,86 L0,86 Z" fill="#FCF6F0" />
+            <path d="M0,0 C360,82 1080,82 1440,0" fill="none" stroke="#C29D59" strokeWidth="1.5" opacity="0.65" vectorEffect="non-scaling-stroke" />
+          </svg>
+        </div>
 
-              {!isLast && (
-                <div className="folio-section-connector" aria-hidden="true">
-                  <span className="folio-section-connector__line" />
-                  <span className="folio-section-connector__diamond" />
-                  <span className="folio-section-connector__line" />
-                </div>
-              )}
-            </React.Fragment>
-          );
-        })}
+        {/* ONE continuous seamless warm parchment-blush canvas holding Pages 2, 3 & 4 */}
+        <div className="parchment-canvas">
+          <div className="parchment-wash" aria-hidden="true" />
+          <div className="parchment-side-lines" aria-hidden="true" />
+
+          <section
+            id="couple"
+            ref={(el) => {
+              sectionRefs.current[1] = el;
+            }}
+            data-section-index={1}
+            aria-label={weddingConfig.pages[1].ariaLabel}
+            className={`folio-section ${envelopeOpen && visibleSections.has(1) ? 'is-visible' : ''}`}
+          >
+            <CoupleDatePage />
+          </section>
+
+          <div className="flow-interlude" aria-hidden="true">
+            <FloralDivider />
+          </div>
+
+          <section
+            id="families"
+            ref={(el) => {
+              sectionRefs.current[2] = el;
+            }}
+            data-section-index={2}
+            aria-label={weddingConfig.pages[2].ariaLabel}
+            className={`folio-section ${envelopeOpen && visibleSections.has(2) ? 'is-visible' : ''}`}
+          >
+            <FamiliesPage />
+          </section>
+
+          <div className="flow-interlude" aria-hidden="true">
+            <FloralDivider />
+          </div>
+
+          <section
+            id="venue"
+            ref={(el) => {
+              sectionRefs.current[3] = el;
+            }}
+            data-section-index={3}
+            aria-label={weddingConfig.pages[3].ariaLabel}
+            className={`folio-section ${envelopeOpen && visibleSections.has(3) ? 'is-visible' : ''}`}
+          >
+            <CountdownVenuePage />
+          </section>
+        </div>
+
+        {/* Seamless inverted arch curve blending parchment back into deep oxblood closing footer */}
+        <div className="section-wave section-wave--to-oxblood" aria-hidden="true">
+          <svg viewBox="0 0 1440 86" preserveAspectRatio="none">
+            <path d="M0,86 C360,4 1080,4 1440,86 L1440,86 L0,86 Z" fill="#2A050E" />
+            <path d="M0,86 C360,4 1080,4 1440,86" fill="none" stroke="#C29D59" strokeWidth="1.5" opacity="0.6" vectorEffect="non-scaling-stroke" />
+          </svg>
+        </div>
+
+        {/* Full-bleed deep oxblood-burgundy closing band bookending the invitation */}
+        <footer className="closing-oxblood-footer">
+          <TulipCornerSpray className="footer-tulip footer-tulip--bl" />
+          <TulipCornerSpray className="footer-tulip footer-tulip--br" />
+
+          <div className="closing-oxblood-inner">
+            <StarDivider tone="dark" compact />
+            <p className="closing-oxblood-message">
+              {closing.messageLine1}
+              <br />
+              {closing.messageLine2}
+            </p>
+            <p className="closing-oxblood-signature">{closing.signature}</p>
+
+            <button
+              type="button"
+              className="replay-envelope-link replay-envelope-link--dark"
+              onClick={handleReplayEnvelope}
+            >
+              <RotateCcw size={12} strokeWidth={1.5} aria-hidden="true" />
+              <span>Open Envelope Again</span>
+            </button>
+          </div>
+        </footer>
       </main>
     </div>
   );

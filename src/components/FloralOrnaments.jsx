@@ -474,6 +474,69 @@ export function FloralDivider({ className = '', tone = 'light', compact = false 
 }
 
 /**
+ * Whisper-soft pressed-botanical inline SVG watermark texture layered behind
+ * open editorial typography (zero raster images, delicate blind-embossed feel).
+ */
+export function BotanicalWatermarkTexture({ className = '' }) {
+  return (
+    <svg
+      className={`botanical-watermark ${className}`}
+      viewBox="0 0 640 760"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      {/* Top-right drifting delicate peony & stem */}
+      <g transform="translate(495, 165) rotate(16)" opacity="0.16">
+        <path d="M0 190 C-10 120, -24 58, 0 0" stroke="#7A233A" strokeWidth="1.2" strokeLinecap="round" />
+        <path d="M-12 132 C-42 126, -62 104, -56 86 C-34 94, -18 112, -12 132Z" fill="#7E8E7C" opacity="0.55" />
+        <path d="M-8 94 C18 82, 34 62, 30 44 C12 52, -2 72, -8 94Z" fill="#7E8E7C" opacity="0.5" />
+        <path d="M0 -34 C16 -36, 30 -20, 24 -4 C38 6, 30 28, 12 26 C4 42, -20 38, -22 18 C-38 12, -36 -14, -18 -20 C-14 -30, -8 -34, 0 -34Z" fill="#E4C3C4" opacity="0.7" />
+        <path d="M0 -24 C14 -24, 22 -12, 18 0 C28 8, 22 22, 8 20 C0 32, -16 28, -16 14 C-28 8, -24 -12, -12 -16Z" stroke="#7A233A" strokeWidth="1.05" fill="none" />
+        <path d="M-9 -6 C-8 -16, 4 -18, 10 -10 C15 -2, 10 10, 0 11 C-9 11, -11 2, -9 -6Z" stroke="#7A233A" strokeWidth="0.9" fill="none" />
+        <circle cx="0" cy="-2" r="2.2" fill="#C29D59" />
+      </g>
+
+      {/* Center airy eucalyptus & botanical silhouette */}
+      <g transform="translate(320, 385)" opacity="0.11">
+        <path d="M-190 95 C-90 40, -20 -40, 24 -150" stroke="#7E8E7C" strokeWidth="1.2" strokeLinecap="round" />
+        <path d="M195 -88 C95 -36, 22 44, -22 152" stroke="#7E8E7C" strokeWidth="1.1" strokeLinecap="round" />
+        <path d="M-112 46 C-122 18, -104 -8, -80 -10 C-82 18, -94 38, -112 46Z" fill="#7E8E7C" />
+        <path d="M-54 -14 C-80 -18, -98 -38, -92 -60 C-68 -52, -54 -34, -54 -14Z" fill="#7E8E7C" />
+        <path d="M-24 -68 C-2 -74, 18 -92, 16 -112 C-8 -106, -22 -88, -24 -68Z" fill="#7E8E7C" />
+        <path d="M112 -42 C122 -14, 104 12, 80 14 C82 -14, 94 -34, 112 -42Z" fill="#7E8E7C" />
+        <path d="M54 18 C80 22, 98 42, 92 64 C68 56, 54 38, 54 18Z" fill="#7E8E7C" />
+        <path d="M22 72 C0 78, -20 96, -18 116 C6 110, 20 92, 22 72Z" fill="#7E8E7C" />
+        <circle cx="-132" cy="60" r="3" fill="#C29D59" />
+        <circle cx="136" cy="-56" r="3" fill="#C29D59" />
+      </g>
+
+      {/* Bottom-left soft pressed blossom cluster */}
+      <g transform="translate(132, 595) rotate(-18)" opacity="0.16">
+        <path d="M0 -185 C10 -116, 22 -56, 0 0" stroke="#7A233A" strokeWidth="1.2" strokeLinecap="round" />
+        <path d="M10 -122 C38 -116, 58 -94, 52 -78 C30 -86, 16 -104, 10 -122Z" fill="#7E8E7C" opacity="0.55" />
+        <path d="M8 -84 C-18 -72, -34 -52, -30 -34 C-12 -42, 2 -62, 8 -84Z" fill="#7E8E7C" opacity="0.5" />
+        <ellipse cx="0" cy="-24" rx="13" ry="22" fill="#E4C3C4" opacity="0.62" />
+        <ellipse cx="22" cy="-7" rx="13" ry="22" transform="rotate(72 22 -7)" fill="#E4C3C4" opacity="0.58" />
+        <ellipse cx="14" cy="19" rx="13" ry="22" transform="rotate(144 14 19)" fill="#E4C3C4" opacity="0.6" />
+        <ellipse cx="-14" cy="19" rx="13" ry="22" transform="rotate(216 -14 19)" fill="#E4C3C4" opacity="0.58" />
+        <ellipse cx="-22" cy="-7" rx="13" ry="22" transform="rotate(288 -22 -7)" fill="#E4C3C4" opacity="0.6" />
+        <circle cx="0" cy="0" r="9.5" stroke="#7A233A" strokeWidth="1.05" fill="none" />
+        <circle cx="0" cy="0" r="3" fill="#C29D59" />
+      </g>
+
+      {/* Delicate floating blush petals */}
+      <g fill="#E4C3C4" opacity="0.32">
+        <path d="M170 210 C182 198, 200 202, 198 216 C188 224, 174 222, 170 210Z" />
+        <path d="M468 532 C482 518, 502 524, 498 540 C486 548, 472 544, 468 532Z" />
+        <path d="M312 132 C320 124, 332 128, 330 138 C322 144, 314 142, 312 132Z" />
+        <path d="M294 630 C304 622, 318 626, 314 638 C306 644, 296 640, 294 630Z" />
+      </g>
+    </svg>
+  );
+}
+
+/**
  * Small graceful botanical sprig used above headings.
  */
 export function FloralSprig({ className = '', tone = 'light' }) {

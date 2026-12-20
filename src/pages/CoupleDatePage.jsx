@@ -4,8 +4,7 @@ import { StationeryShell } from '../components/StationeryShell';
 import { FloralSprig, StarDivider } from '../components/FloralOrnaments';
 
 const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
-// January 2027 begins on Friday (4 blank slots: Mo, Tu, We, Th) and has 31 days.
-const LEADING_BLANKS = 4;
+const LEADING_BLANKS = 4; // 1 January 2027 is Friday
 const DAYS_IN_JAN_2027 = 31;
 const WEDDING_DAY = 17; // Sunday, 17 January 2027
 
@@ -18,7 +17,7 @@ export function CoupleDatePage() {
   const { saveTheDate } = weddingConfig;
 
   return (
-    <StationeryShell pageId="couple" innerClassName="couple-layout">
+    <StationeryShell pageId="couple" cornerPlacement="tl" innerClassName="couple-layout">
       <div className="reveal reveal-1">
         <FloralSprig />
       </div>
@@ -32,7 +31,6 @@ export function CoupleDatePage() {
           {saveTheDate.label}
         </h2>
 
-        {/* Minimal luxury calendar card inspired by uploaded reference */}
         <div
           className="calendar-card reveal reveal-3"
           role="region"

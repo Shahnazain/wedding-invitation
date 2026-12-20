@@ -1,20 +1,20 @@
 import React from 'react';
-import { ExternalLink, MapPin, RotateCcw } from 'lucide-react';
+import { ExternalLink, MapPin } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
 import { useCountdown } from '../hooks/useCountdown';
 import { StationeryShell } from '../components/StationeryShell';
-import { FloralDivider, FloralSprig, StarDivider } from '../components/FloralOrnaments';
+import { FloralDivider, FloralSprig } from '../components/FloralOrnaments';
 
 function padTwo(value) {
   return String(value).padStart(2, '0');
 }
 
-export function CountdownVenuePage({ onReplayEnvelope }) {
-  const { countdown, venue, closing } = weddingConfig;
+export function CountdownVenuePage() {
+  const { countdown, venue } = weddingConfig;
   const remaining = useCountdown(countdown.targetIso, countdown.timezone);
 
   return (
-    <StationeryShell pageId="venue" innerClassName="venue-layout">
+    <StationeryShell pageId="venue" cornerPlacement="br" innerClassName="venue-layout">
       <div className="reveal reveal-1">
         <FloralSprig />
       </div>
@@ -60,7 +60,7 @@ export function CountdownVenuePage({ onReplayEnvelope }) {
         )}
       </section>
 
-      <div className="reveal reveal-3">
+      <div className="reveal reveal-3 venue-mid-divider">
         <FloralDivider compact />
       </div>
 
@@ -91,27 +91,6 @@ export function CountdownVenuePage({ onReplayEnvelope }) {
           <ExternalLink size={14} strokeWidth={1.5} aria-hidden="true" />
         </a>
       </section>
-
-      <footer className="closing-block reveal reveal-4">
-        <StarDivider compact />
-        <p className="closing-message">
-          {closing.messageLine1}
-          <br />
-          {closing.messageLine2}
-        </p>
-        <p className="closing-signature">{closing.signature}</p>
-
-        {onReplayEnvelope && (
-          <button
-            type="button"
-            className="replay-envelope-link"
-            onClick={onReplayEnvelope}
-          >
-            <RotateCcw size={12} strokeWidth={1.5} aria-hidden="true" />
-            <span>Open Envelope Again</span>
-          </button>
-        )}
-      </footer>
     </StationeryShell>
   );
 }
