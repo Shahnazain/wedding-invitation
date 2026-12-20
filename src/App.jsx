@@ -194,8 +194,13 @@ export default function App() {
             <CoupleDatePage />
           </section>
 
-          {/* Serene full-bleed oxblood-burgundy Quranic verse interlude */}
+          {/* Serene full-bleed oxblood-burgundy Quranic verse interlude with double gold border */}
           <aside className="verse-interlude" aria-label="Quranic verse from Surah Ar-Rum 30:21">
+            <div className="verse-border-accent verse-border-accent--top" aria-hidden="true">
+              <span />
+              <i />
+              <span />
+            </div>
             <div className="verse-interlude__inner">
               <p className="verse-interlude__arabic" lang="ar" dir="rtl">
                 {weddingConfig.verse.arabic}
@@ -205,6 +210,11 @@ export default function App() {
                 &ldquo;{weddingConfig.verse.translation}&rdquo;
               </p>
               <p className="verse-interlude__ref">{weddingConfig.verse.reference}</p>
+            </div>
+            <div className="verse-border-accent verse-border-accent--bottom" aria-hidden="true">
+              <span />
+              <i />
+              <span />
             </div>
           </aside>
 
@@ -220,8 +230,13 @@ export default function App() {
             <FamiliesPage />
           </section>
 
-          <div className="flow-interlude" aria-hidden="true">
-            <FloralDivider />
+          {/* Refined full-width champagne-gold section border between Families and Countdown & Venue */}
+          <div className="section-gold-border" aria-hidden="true">
+            <div className="section-gold-border__line" />
+            <div className="section-gold-border__ornament">
+              <FloralDivider compact />
+            </div>
+            <div className="section-gold-border__line section-gold-border__line--double" />
           </div>
 
           <section

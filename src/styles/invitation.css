@@ -261,18 +261,51 @@ a:focus-visible {
   z-index: 3;
   width: 100%;
   margin: clamp(0.6rem, 2vw, 1.4rem) 0;
-  padding: clamp(2.8rem, 6.2vw, 4.2rem) clamp(1.5rem, 6vw, 3rem);
+  padding: clamp(3rem, 6.5vw, 4.4rem) clamp(1.5rem, 6vw, 3rem);
   background:
     radial-gradient(ellipse 75% 95% at 50% 50%, #521020 0%, #360813 60%, #27040C 100%);
-  border-top: 1px solid rgba(194, 157, 89, 0.58);
-  border-bottom: 1px solid rgba(194, 157, 89, 0.58);
+  border-top: 2px solid rgba(194, 157, 89, 0.72);
+  border-bottom: 2px solid rgba(194, 157, 89, 0.72);
   box-shadow:
-    inset 0 1px 0 rgba(226, 198, 144, 0.22),
-    inset 0 -1px 0 rgba(226, 198, 144, 0.22),
+    inset 0 1px 0 rgba(226, 198, 144, 0.28),
+    inset 0 -1px 0 rgba(226, 198, 144, 0.28),
     0 12px 32px rgba(34, 4, 11, 0.14);
   display: flex;
   justify-content: center;
   text-align: center;
+}
+
+.verse-border-accent {
+  position: absolute;
+  left: 50%;
+  width: min(860px, calc(100% - 28px));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  pointer-events: none;
+}
+
+.verse-border-accent--top {
+  top: 7px;
+}
+
+.verse-border-accent--bottom {
+  bottom: 7px;
+}
+
+.verse-border-accent span {
+  flex: 1;
+  height: 1px;
+  background: rgba(226, 198, 144, 0.42);
+}
+
+.verse-border-accent i {
+  width: 6px;
+  height: 6px;
+  background: var(--gold-light);
+  transform: rotate(45deg);
+  display: block;
 }
 
 .verse-interlude__inner {
@@ -313,6 +346,49 @@ a:focus-visible {
   color: var(--gold-light);
   opacity: 0.88;
   margin-top: 1.15rem;
+}
+
+/* Refined full-width champagne-gold section border between Pages 3 & 4 */
+.section-gold-border {
+  position: relative;
+  z-index: 3;
+  width: min(860px, calc(100% - 28px));
+  margin: clamp(0.5rem, 1.6vw, 1rem) auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.section-gold-border__line {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(194, 157, 89, 0.55) 0%,
+    rgba(194, 157, 89, 0.82) 50%,
+    rgba(194, 157, 89, 0.55) 100%
+  );
+}
+
+.section-gold-border__line--double {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(194, 157, 89, 0.35) 0%,
+    rgba(194, 157, 89, 0.65) 50%,
+    rgba(194, 157, 89, 0.35) 100%
+  );
+}
+
+.section-gold-border__ornament {
+  width: min(320px, 78%);
+  display: flex;
+  justify-content: center;
+}
+
+.section-gold-border__ornament .floral-divider {
+  margin: 0;
 }
 
 .flow-interlude {
@@ -1883,7 +1959,9 @@ a:focus-visible {
 }
 
 @media (max-width: 520px) {
-  .parchment-side-lines {
+  .parchment-side-lines,
+  .verse-border-accent,
+  .section-gold-border {
     width: calc(100% - 16px);
   }
 
