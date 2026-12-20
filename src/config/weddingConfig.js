@@ -79,6 +79,16 @@ export const weddingConfig = {
     mapsUrl: 'https://maps.app.goo.gl/QAQ27fG2uJgcHWpg6',
   },
 
+  rsvp: {
+    heading: 'Will you attend?',
+    yesLabel: "Yes, I'll be there",
+    noLabel: "Sorry, I can't make it",
+    yesMessage: "We can't wait to celebrate with you!",
+    noMessage: 'We will miss you dearly. Thank you for your blessings.',
+    changeLabel: 'Change response',
+    storageKey: 'afzal-afeefa-rsvp',
+  },
+
   closing: {
     messageLine1: 'Your presence will make our celebration',
     messageLine2: 'even more special.',

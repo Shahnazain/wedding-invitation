@@ -49,21 +49,6 @@ export function FamiliesPage() {
 
         <FamilyColumn family={families.bride} />
       </div>
-
-      <section className="ceremony-panel reveal reveal-4" aria-labelledby="ceremony-heading">
-        <div className="ceremony-panel__border" aria-hidden="true" />
-        <p id="ceremony-heading" className="label-upper ceremony-panel__label">
-          {families.ceremony.label}
-        </p>
-        <p className="ceremony-panel__date">{families.ceremony.date}</p>
-        <p className="ceremony-panel__hijri">{families.ceremony.hijri}</p>
-        <div className="ceremony-panel__divider" aria-hidden="true">
-          <span />
-          <i />
-          <span />
-        </div>
-        <p className="ceremony-panel__time">{families.ceremony.time}</p>
-      </section>
     </StationeryShell>
   );
 }
