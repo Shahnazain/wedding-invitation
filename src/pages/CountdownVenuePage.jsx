@@ -1,38 +1,17 @@
-import React, { useEffect, useState } from 'react';
-import { Check, ExternalLink, MapPin, RotateCcw } from 'lucide-react';
+import React from 'react';
+import { ExternalLink, MapPin, RotateCcw } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
 import { useCountdown } from '../hooks/useCountdown';
 import { StationeryShell } from '../components/StationeryShell';
-import { FloralDivider, FloralSprig, FourPointStar, StarDivider } from '../components/FloralOrnaments';
+import { FloralDivider, FloralSprig, StarDivider } from '../components/FloralOrnaments';
 
 function padTwo(value) {
   return String(value).padStart(2, '0');
 }
 
 export function CountdownVenuePage({ onReplayEnvelope }) {
-  const { countdown, venue, rsvp, closing } = weddingConfig;
+  const { countdown, venue, closing } = weddingConfig;
   const remaining = useCountdown(countdown.targetIso, countdown.timezone);
-
-  const [attendance, setAttendance] = useState(() => {
-    try {
-      const saved = window.localStorage.getItem(rsvp.storageKey);
-      return saved === 'yes' || saved === 'no' ? saved : null;
-    } catch {
-      return null;
-    }
-  });
-
-  useEffect(() => {
-    try {
-      if (attendance) {
-        window.localStorage.setItem(rsvp.storageKey, attendance);
-      } else {
-        window.localStorage.removeItem(rsvp.storageKey);
-      }
-    } catch {
-      // Ignore storage errors in restricted browsing contexts
-    }
-  }, [attendance, rsvp.storageKey]);
 
   return (
     <StationeryShell pageId="venue" innerClassName="venue-layout">
@@ -111,52 +90,6 @@ export function CountdownVenuePage({ onReplayEnvelope }) {
           <span>{venue.buttonLabel}</span>
           <ExternalLink size={14} strokeWidth={1.5} aria-hidden="true" />
         </a>
-      </section>
-
-      <section className="rsvp-section reveal reveal-4" aria-labelledby="rsvp-heading">
-        <StarDivider compact />
-        <h3 id="rsvp-heading" className="rsvp-heading">
-          {rsvp.heading}
-        </h3>
-
-        {attendance ? (
-          <div className="rsvp-reply" role="status" aria-live="polite">
-            <div className="rsvp-reply__badge" aria-hidden="true">
-              {attendance === 'yes' ? (
-                <Check size={14} strokeWidth={2} />
-              ) : (
-                <FourPointStar color="#C29D59" size={12} />
-              )}
-            </div>
-            <p className="rsvp-reply__text">
-              {attendance === 'yes' ? rsvp.yesMessage : rsvp.noMessage}
-            </p>
-            <button
-              type="button"
-              className="rsvp-change-btn"
-              onClick={() => setAttendance(null)}
-            >
-              {rsvp.changeLabel}
-            </button>
-          </div>
-        ) : (
-          <div className="rsvp-actions" role="group" aria-label={rsvp.heading}>
-            <button
-              type="button"
-              className="rsvp-btn rsvp-btn--yes"
-              onClick={() => setAttendance('yes')}
-            >
-              {rsvp.yesLabel}
-            </button>
-            <button
-              type="button"
-              className="rsvp-btn rsvp-btn--no"
-              onClick={() => setAttendance('no')}
-            >
-              {rsvp.noLabel}
-            </button>
-          </div>
-        )}
       </section>
 
       <footer className="closing-block reveal reveal-4">

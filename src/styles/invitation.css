@@ -1528,122 +1528,6 @@ a:focus-visible {
   margin-bottom: clamp(1.15rem, 2.5vw, 1.5rem);
 }
 
-/* Minimal "Will you attend?" RSVP section */
-.rsvp-section {
-  width: 100%;
-  max-width: 440px;
-  margin-top: clamp(1rem, 2.5vw, 1.5rem);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.rsvp-heading {
-  font-family: var(--font-script-alt);
-  font-size: clamp(2rem, 4.6vw, 2.55rem);
-  font-weight: 400;
-  color: var(--burgundy);
-  line-height: 1.15;
-  margin-bottom: 0.9rem;
-}
-
-.rsvp-actions {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.7rem;
-}
-
-.rsvp-btn {
-  min-height: 44px;
-  padding: 0.72rem 1.45rem;
-  font-family: var(--font-sans);
-  font-size: 0.66rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  border-radius: 1px;
-  cursor: pointer;
-  transition: transform 0.25s var(--ease-editorial), background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.rsvp-btn:hover {
-  transform: translateY(-1.5px);
-}
-
-.rsvp-btn--yes {
-  background: linear-gradient(180deg, #6E182D 0%, var(--burgundy) 55%, var(--oxblood) 100%);
-  color: var(--cream);
-  border: 1px solid var(--gold);
-  box-shadow: 0 8px 20px rgba(48, 7, 16, 0.2);
-}
-
-.rsvp-btn--yes:hover {
-  box-shadow: 0 11px 24px rgba(48, 7, 16, 0.28);
-}
-
-.rsvp-btn--no {
-  background: rgba(255, 253, 249, 0.85);
-  color: var(--burgundy);
-  border: 1px solid rgba(194, 157, 89, 0.78);
-}
-
-.rsvp-btn--no:hover {
-  background: var(--cream);
-  border-color: var(--burgundy);
-}
-
-.rsvp-reply {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.85rem 1.2rem;
-  border: 1px solid rgba(194, 157, 89, 0.48);
-  background: rgba(255, 253, 249, 0.78);
-  animation: softReveal 0.45s var(--ease-editorial) forwards;
-}
-
-.rsvp-reply__badge {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1px solid var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--burgundy);
-  background: var(--parchment-light);
-}
-
-.rsvp-reply__text {
-  font-family: var(--font-serif);
-  font-size: clamp(1.06rem, 2.3vw, 1.2rem);
-  font-style: italic;
-  color: var(--burgundy);
-  line-height: 1.45;
-}
-
-.rsvp-change-btn {
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid rgba(194, 157, 89, 0.5);
-  color: var(--gold-dark);
-  font-family: var(--font-sans);
-  font-size: 0.56rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  padding: 0.15rem 0.05rem;
-  cursor: pointer;
-}
-
-.rsvp-change-btn:hover {
-  color: var(--burgundy);
-  border-bottom-color: var(--burgundy);
-}
-
 .closing-block {
   width: 100%;
   max-width: 440px;
@@ -1771,15 +1655,6 @@ a:focus-visible {
 
   .countdown-cell__label {
     letter-spacing: 0.1em;
-  }
-
-  .rsvp-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .rsvp-btn {
-    width: 100%;
   }
 }
 
