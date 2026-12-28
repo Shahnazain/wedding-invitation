@@ -81,9 +81,18 @@ export const weddingConfig = {
     heading: 'Where We Celebrate',
     name: 'AMANATH CONVENTION CENTRE',
     addressLine1: 'Meeshappadi, Iringavoor,',
-    addressLine2: 'Tirur, Kerala.',
-    buttonLabel: 'GET DIRECTIONS',
-    mapsUrl: 'https://maps.app.goo.gl/QAQ27fG2uJgcHWpg6',
+    addressLine2: 'Tirur, Kerala 676103.',
+    fullAddress: 'Amanath Convention Centre, Meeshappadi, Iringavoor, Tirur, Kerala 676103',
+    buttonLabel: 'Open in Google Maps',
+    buttonSublabel: 'Tap here to see location & route',
+    directionsLabel: 'Start Directions',
+    copyLabel: 'Copy Address',
+    copiedLabel: 'Address Copied',
+    // Universal cross-platform Google Maps URLs (work on Android, iOS & WhatsApp browsers without maps.app.goo.gl failures)
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Amanath+Convention+Centre+Meeshappadi+Iringavoor+Tirur+Kerala+676103',
+    directionsUrl:
+      'https://www.google.com/maps/dir/?api=1&destination=Amanath+Convention+Centre+Meeshappadi+Iringavoor+Tirur+Kerala+676103',
   },
 
   closing: {

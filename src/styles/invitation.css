@@ -232,13 +232,11 @@ a:focus-visible {
     radial-gradient(ellipse 65% 28% at 10% 14%, rgba(228, 193, 195, 0.34) 0%, transparent 65%),
     radial-gradient(ellipse 65% 28% at 92% 48%, rgba(235, 212, 190, 0.36) 0%, transparent 65%),
     radial-gradient(ellipse 65% 26% at 14% 82%, rgba(228, 193, 195, 0.32) 0%, transparent 65%),
-    repeating-linear-gradient(
-      0deg,
+    repeating-linear-gradient(0deg,
       rgba(95, 20, 38, 0.009) 0px,
       rgba(95, 20, 38, 0.009) 1px,
       transparent 1px,
-      transparent 4px
-    );
+      transparent 4px);
 }
 
 /* Subtle continuous champagne-gold framing lines running effortlessly down desktop edges */
@@ -363,22 +361,18 @@ a:focus-visible {
 .section-gold-border__line {
   width: 100%;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    rgba(194, 157, 89, 0.55) 0%,
-    rgba(194, 157, 89, 0.82) 50%,
-    rgba(194, 157, 89, 0.55) 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(194, 157, 89, 0.55) 0%,
+      rgba(194, 157, 89, 0.82) 50%,
+      rgba(194, 157, 89, 0.55) 100%);
 }
 
 .section-gold-border__line--double {
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    rgba(194, 157, 89, 0.35) 0%,
-    rgba(194, 157, 89, 0.65) 50%,
-    rgba(194, 157, 89, 0.35) 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(194, 157, 89, 0.35) 0%,
+      rgba(194, 157, 89, 0.65) 50%,
+      rgba(194, 157, 89, 0.35) 100%);
 }
 
 .section-gold-border__ornament {
@@ -529,17 +523,32 @@ a:focus-visible {
   animation: softReveal 0.8s var(--ease-editorial) forwards;
 }
 
-.reveal-1 { animation-delay: 0.06s; }
-.reveal-2 { animation-delay: 0.16s; }
-.reveal-3 { animation-delay: 0.28s; }
-.reveal-4 { animation-delay: 0.4s; }
-.reveal-5 { animation-delay: 0.52s; }
+.reveal-1 {
+  animation-delay: 0.06s;
+}
+
+.reveal-2 {
+  animation-delay: 0.16s;
+}
+
+.reveal-3 {
+  animation-delay: 0.28s;
+}
+
+.reveal-4 {
+  animation-delay: 0.4s;
+}
+
+.reveal-5 {
+  animation-delay: 0.52s;
+}
 
 @keyframes softReveal {
   from {
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -885,6 +894,7 @@ a:focus-visible {
     transform: scale(0.95);
     opacity: 0.72;
   }
+
   100% {
     transform: scale(1.36);
     opacity: 0;
@@ -1158,10 +1168,13 @@ a:focus-visible {
 }
 
 @keyframes gentleBob {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
     opacity: 0.72;
   }
+
   50% {
     transform: translateY(5px);
     opacity: 1;
@@ -1201,13 +1214,11 @@ a:focus-visible {
     radial-gradient(circle at 12% 10%, rgba(228, 193, 195, 0.28) 0%, transparent 40%),
     radial-gradient(circle at 88% 90%, rgba(228, 193, 195, 0.26) 0%, transparent 42%),
     radial-gradient(circle at 82% 16%, rgba(235, 214, 194, 0.22) 0%, transparent 36%),
-    repeating-linear-gradient(
-      0deg,
+    repeating-linear-gradient(0deg,
       rgba(95, 20, 38, 0.01) 0px,
       rgba(95, 20, 38, 0.01) 1px,
       transparent 1px,
-      transparent 4px
-    );
+      transparent 4px);
 }
 
 .notched-frame {
@@ -1508,9 +1519,12 @@ a:focus-visible {
 }
 
 @keyframes heartSoftPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
   }
+
   50% {
     transform: scale(1.06);
   }
@@ -1554,7 +1568,7 @@ a:focus-visible {
   padding-right: clamp(1.5rem, 5.2vw, 3.4rem);
 }
 
-.families-layout > *:not(.botanical-watermark) {
+.families-layout>*:not(.botanical-watermark) {
   position: relative;
   z-index: 1;
 }
@@ -1591,12 +1605,10 @@ a:focus-visible {
 .families-band-rule span {
   flex: 1;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    rgba(194, 157, 89, 0.12) 0%,
-    rgba(194, 157, 89, 0.72) 50%,
-    rgba(194, 157, 89, 0.12) 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(194, 157, 89, 0.12) 0%,
+      rgba(194, 157, 89, 0.72) 50%,
+      rgba(194, 157, 89, 0.12) 100%);
 }
 
 .families-grid {
@@ -1731,10 +1743,25 @@ a:focus-visible {
   opacity: 0.85;
 }
 
-.countdown-corner--tl { top: -3px; left: -3px; }
-.countdown-corner--tr { top: -3px; right: -3px; }
-.countdown-corner--bl { bottom: -3px; left: -3px; }
-.countdown-corner--br { bottom: -3px; right: -3px; }
+.countdown-corner--tl {
+  top: -3px;
+  left: -3px;
+}
+
+.countdown-corner--tr {
+  top: -3px;
+  right: -3px;
+}
+
+.countdown-corner--bl {
+  bottom: -3px;
+  left: -3px;
+}
+
+.countdown-corner--br {
+  bottom: -3px;
+  right: -3px;
+}
 
 .countdown-grid {
   width: 100%;
@@ -1758,12 +1785,10 @@ a:focus-visible {
   right: 0;
   bottom: 22%;
   width: 1px;
-  background: linear-gradient(
-    180deg,
-    rgba(226, 198, 144, 0) 0%,
-    rgba(226, 198, 144, 0.48) 50%,
-    rgba(226, 198, 144, 0) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(226, 198, 144, 0) 0%,
+      rgba(226, 198, 144, 0.48) 50%,
+      rgba(226, 198, 144, 0) 100%);
 }
 
 .countdown-cell__value {
@@ -1858,10 +1883,214 @@ a:focus-visible {
 .venue-address {
   font-style: normal;
   font-family: var(--font-serif);
-  font-size: clamp(1.02rem, 2.2vw, 1.18rem);
+  font-size: clamp(1.04rem, 2.3vw, 1.2rem);
   color: var(--ink-muted);
   line-height: 1.6;
-  margin-bottom: clamp(1.15rem, 2.5vw, 1.5rem);
+  margin-bottom: clamp(1.2rem, 2.8vw, 1.65rem);
+}
+
+/* Clear, unmistakable tappable Google Maps preview card (elder-friendly) */
+.venue-map-card {
+  width: min(100%, 440px);
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.2px solid rgba(194, 157, 89, 0.72);
+  background: var(--cream);
+  box-shadow:
+    0 14px 30px rgba(48, 7, 16, 0.14),
+    0 3px 10px rgba(48, 7, 16, 0.08);
+  transition: transform 0.3s var(--ease-editorial), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.venue-map-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--burgundy);
+  box-shadow:
+    0 18px 36px rgba(48, 7, 16, 0.2),
+    0 5px 14px rgba(48, 7, 16, 0.1);
+}
+
+.venue-map-card:active {
+  transform: translateY(0);
+}
+
+.venue-map-visual {
+  position: relative;
+  width: 100%;
+  height: clamp(150px, 34vw, 184px);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(194, 157, 89, 0.45);
+  background: #EFE7DA;
+}
+
+.venue-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.venue-map-pin-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -82%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.venue-map-pin-ring {
+  position: absolute;
+  bottom: 14px;
+  width: 28px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(201, 59, 59, 0.55);
+  animation: mapPinPulse 2.2s ease-out infinite;
+}
+
+@keyframes mapPinPulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.venue-map-pin-icon {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 4px 6px rgba(48, 7, 16, 0.3));
+}
+
+.venue-map-label {
+  margin-top: 2px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.96);
+  border: 1px solid rgba(95, 20, 38, 0.22);
+  color: var(--burgundy);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 6px rgba(48, 7, 16, 0.14);
+  white-space: nowrap;
+}
+
+.venue-map-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.95);
+  border: 1px solid rgba(194, 157, 89, 0.58);
+  color: #3A2226;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 8px rgba(48, 7, 16, 0.12);
+}
+
+.venue-map-action {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1.15rem;
+  background: linear-gradient(180deg, #6E182D 0%, var(--burgundy) 58%, var(--oxblood) 100%);
+  color: var(--cream);
+  text-align: left;
+}
+
+.venue-map-action__pin {
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(15, 1, 5, 0.35));
+}
+
+.venue-map-action__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.venue-map-action__title {
+  font-family: var(--font-sans);
+  font-size: clamp(0.86rem, 2.5vw, 0.98rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+  line-height: 1.25;
+}
+
+.venue-map-action__sub {
+  font-family: var(--font-sans);
+  font-size: clamp(0.68rem, 1.9vw, 0.75rem);
+  font-weight: 400;
+  color: var(--gold-pale);
+  opacity: 0.94;
+  line-height: 1.3;
+}
+
+.venue-map-action__arrow {
+  flex-shrink: 0;
+  color: var(--gold-light);
+  transition: transform 0.25s var(--ease-editorial);
+}
+
+.venue-map-card:hover .venue-map-action__arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Secondary clear utility buttons: Start Directions & Copy Address */
+.venue-helper-actions {
+  width: min(100%, 440px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.venue-helper-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid rgba(194, 157, 89, 0.65);
+  background: rgba(255, 253, 249, 0.92);
+  color: var(--burgundy);
+  font-family: var(--font-sans);
+  font-size: clamp(0.68rem, 1.8vw, 0.76rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.venue-helper-btn:hover {
+  background: var(--cream);
+  border-color: var(--burgundy);
+  transform: translateY(-1px);
+}
+
+.venue-helper-btn.is-copied {
+  border-color: #4D6B4B;
+  color: #355133;
+  background: #F1F6F0;
 }
 
 .closing-block {
@@ -1959,6 +2188,7 @@ a:focus-visible {
 }
 
 @media (max-width: 520px) {
+
   .parchment-side-lines,
   .verse-border-accent,
   .section-gold-border {
@@ -2008,6 +2238,10 @@ a:focus-visible {
   .countdown-cell:nth-child(2) {
     border-bottom: 1px solid rgba(226, 198, 144, 0.32);
   }
+
+  .venue-helper-actions {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Honor reduced motion preference */
@@ -2020,7 +2254,8 @@ a:focus-visible {
   .reveal,
   .scroll-cue__chevron,
   .wax-seal__pulse,
-  .calendar-heart-badge {
+  .calendar-heart-badge,
+  .venue-map-pin-ring {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
